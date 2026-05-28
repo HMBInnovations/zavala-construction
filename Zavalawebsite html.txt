@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zavala Construction LLC | Commercial & Residential Contractor</title>
+  <style>
+    :root {
+      --blue: #174a8b;
+      --dark: #111827;
+      --light: #f7f9fc;
+      --gray: #64748b;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--dark);
+      background: var(--light);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: 1150px;
+      margin: auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--blue);
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--dark);
+      display: block;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: var(--dark);
+      text-decoration: none;
+      margin-left: 24px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(17, 24, 39, 0.75), rgba(17, 24, 39, 0.75)), url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      color: var(--white);
+      padding: 110px 24px;
+    }
+
+    .hero-content {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 66px);
+      line-height: 1.05;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      font-size: 20px;
+      color: #e5e7eb;
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--dark);
+    }
+
+    section {
+      padding: 76px 24px;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .section-title {
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .section-title h2 {
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--gray);
+      font-size: 18px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .about-card {
+      background: var(--white);
+      border-radius: 18px;
+      padding: 34px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .license-box {
+      background: var(--blue);
+      color: var(--white);
+      padding: 30px;
+      border-radius: 18px;
+    }
+
+    .license-box h3 {
+      font-size: 26px;
+      margin-bottom: 10px;
+    }
+
+    .services {
+      background: var(--white);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--light);
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 24px;
+      min-height: 150px;
+    }
+
+    .service-card h3 {
+      color: var(--blue);
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .why-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    .why-card strong {
+      display: block;
+      color: var(--blue);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .contact {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 30px;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      border: none;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    footer {
+      background: #0b1220;
+      color: #cbd5e1;
+      text-align: center;
+      padding: 24px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-grid,
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .service-grid,
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 80px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">ZAVALA <span>Construction LLC</span></div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Commercial & Residential Construction Services</h1>
+        <p>Reliable contractor services for new construction, additions, remodeling, windows, siding, painting, drywall, and decking.</p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="tel:5416193117">Call 541-619-3117</a>
+          <a class="btn btn-secondary" href="mailto:zavalaconstruction.or@gmail.com">Request an Estimate</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="section-title">
+          <h2>Built on quality, communication, and dependable work.</h2>
+          <p>Zavala Construction LLC serves commercial and residential clients with a wide range of construction and improvement services. From repairs and remodels to larger construction projects, our team is ready to help bring your project together.</p>
+        </div>
+        <div class="license-box">
+          <h3>Licensed Contractor</h3>
+          <p>CCB# 244769</p>
+          <br />
+          <p><strong>Phone:</strong> 541-619-3117</p>
+          <p><strong>Email:</strong> zavalaconstruction.or@gmail.com</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="services">
+      <div class="container">
+        <div class="section-title">
+          <h2>Services</h2>
+          <p>Construction services for homes, businesses, remodels, and upgrades.</p>
+        </div>
+        <div class="service-grid">
+          <div class="service-card"><h3>New Construction</h3><p>Ground-up residential and commercial construction support.</p></div>
+          <div class="service-card"><h3>Additions</h3><p>Expand your home or building with quality workmanship.</p></div>
+          <div class="service-card"><h3>Remodeling</h3><p>Interior and exterior remodels designed around your needs.</p></div>
+          <div class="service-card"><h3>Windows</h3><p>Window replacement and installation services.</p></div>
+          <div class="service-card"><h3>Siding</h3><p>Exterior siding installation, repair, and upgrades.</p></div>
+          <div class="service-card"><h3>Painting</h3><p>Professional painting for interior and exterior spaces.</p></div>
+          <div class="service-card"><h3>Drywall</h3><p>Drywall installation, repairs, finishing, and patchwork.</p></div>
+          <div class="service-card"><h3>Decking</h3><p>Deck construction, repairs, and outdoor living upgrades.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why choose Zavala Construction?</h2>
+          <p>A contractor focused on practical solutions, clean work, and clear communication from start to finish.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card"><strong>Commercial & Residential</strong><p>Experience supporting both business and homeowner construction needs.</p></div>
+          <div class="why-card"><strong>Wide Range of Trades</strong><p>One contractor for remodeling, drywall, siding, painting, windows, additions, and decking.</p></div>
+          <div class="why-card"><strong>Estimate Ready</strong><p>Contact us to discuss your project and schedule an estimate.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="container contact-grid">
+        <div>
+          <h2>Start your project today.</h2>
+          <p>Call or email Zavala Construction LLC to request pricing, schedule a site visit, or discuss your project scope.</p>
+          <br />
+          <p><strong>Phone:</strong> <a href="tel:5416193117">541-619-3117</a></p>
+          <p><strong>Email:</strong> <a href="mailto:zavalaconstruction.or@gmail.com">zavalaconstruction.or@gmail.com</a></p>
+          <p><strong>License:</strong> CCB# 244769</p>
+        </div>
+
+        <div class="contact-card">
+          <form action="mailto:zavalaconstruction.or@gmail.com" method="post" enctype="text/plain">
+            <input type="text" name="name" placeholder="Your name" required />
+            <input type="email" name="email" placeholder="Your email" required />
+            <input type="tel" name="phone" placeholder="Phone number" />
+            <select name="service">
+              <option value="">Select a service</option>
+              <option>New Construction</option>
+              <option>Additions</option>
+              <option>Remodeling</option>
+              <option>Windows</option>
+              <option>Siding</option>
+              <option>Painting</option>
+              <option>Drywall</option>
+              <option>Decking</option>
+            </select>
+            <textarea name="message" placeholder="Tell us about your project"></textarea>
+            <button class="btn btn-primary" type="submit">Send Request</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Zavala Construction LLC. Commercial & Residential Contractor. CCB# 244769.
+  </footer>
+</body>
+</html>
